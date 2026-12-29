@@ -1,6 +1,6 @@
 export function YellowBox() {
     return(
-        <div className=" flex h-32 w-32 bg-yellow-400 rounded-xl text-xl justify-center items-center text-center">
+        <div className=" flex h-24 w-24 bg-yellow-400 rounded-xl text-xl justify-center items-center text-center text-white font-bold">
             Testing: Position
         </div>
     );
