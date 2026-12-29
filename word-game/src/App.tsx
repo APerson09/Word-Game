@@ -3,6 +3,35 @@ import './App.css'
 import GrayBox from './grayBox'
 import GreenBox from './greenBox'
 import YellowBox from './yellowBox'
+import Keys from './keys'
+import KeyBox from './keyBox'
+
+interface Key {
+  id: string;
+  name: string;
+}
+
+function KeyBoard() {
+    const rows: Key[][] = [
+        Keys.slice(0,10),
+        Keys.slice(10,19),
+        Keys.slice(19)
+    ];
+
+    return (
+      <div>
+          <div className="flex justify-center flex-wrap gap-2 items-center m-33">
+            {rows.map((row: Key[], rowIndex: number) => (
+              <div key={rowIndex} className="flex justify-center gap-2">
+                {row.map((key: Key) => (
+                  <KeyBox key={key.id} name={key.name} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+    )
+}
 
 function App() {
   const [count, setCount] = useState(0)
@@ -12,18 +41,21 @@ function App() {
       <section id="center">
         <h1>Word Game</h1>
         <h2>Type in a 5 letter word.</h2>
-        <div className="">
-          <GrayBox />
-          <GreenBox />
-          <YellowBox />
+
+        <div className="flex justify-center gap-2">
+        {Array.from({length: 5}, (_,i) => (
+          <GrayBox key={i}/>
+        ))}
         </div>
-        <button
+
+        <KeyBoard />
+        {/*<button
           type="button"
           className="counter"
           onClick={() => setCount((count) => count + 1)}
         >
           Count is {count}
-        </button>
+        </button>*/}
       </section>
     </>
   )
